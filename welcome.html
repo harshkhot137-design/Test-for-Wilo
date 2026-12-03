@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome To WILO</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#005baa,#00b3ff);
+}
+
+.navbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:white;
+    padding:15px 30px;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.2);
+}
+
+.logo{
+    color:#005baa;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.logout-btn{
+
+    background:red;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.hero{
+    height:calc(100vh - 70px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+
+    text-align:center;
+
+    color:white;
+
+    padding:50px;
+
+    background:rgba(255,255,255,.15);
+
+    border-radius:20px;
+
+    backdrop-filter:blur(10px);
+}
+
+.card h1{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+.card p{
+    font-size:22px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        WILO
+    </div>
+
+    <button onclick="logout()"
+            class="logout-btn">
+        Logout
+    </button>
+
+</div>
+
+<div class="hero">
+
+    <div class="card">
+
+        <h1>
+            Welcome To WILO
+        </h1>
+
+        <p id="loggedUser"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+// Validate Login
+
+if(localStorage.getItem("loggedIn") !== "true"){
+
+    window.location.href =
+        "login.html";
+}
+
+document.getElementById("loggedUser")
+.innerHTML =
+"Logged In User : " +
+localStorage.getItem("username");
+
+function logout(){
+
+    localStorage.clear();
+
+    window.location.href =
+        "login.html";
+}
+
+</script>
+
+</body>
+</html>
